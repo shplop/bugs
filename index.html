@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<!--
+  ============================================================================
+  PORTFOLIO HOMEPAGE  ·  v1
+  ============================================================================
+  This whole site is ONE file. Open it by double-clicking, or drop it into
+  a GitHub repo as `index.html` and GitHub Pages will serve it.
+
+  An HTML file has two big regions:
+    <head>  = setup the browser needs but the visitor never sees directly
+              (title, fonts, and our styling rules live here)
+    <body>  = the actual content the visitor reads
+
+  Tags nest inside each other like folders inside folders. That nesting IS
+  the structure — there's no "logic" here the way there is in Python, just
+  a hierarchy of content. Read it top to bottom and it'll make sense.
+-->
+<html lang="en">
+<head>
+  <!-- charset: tells the browser how to read characters. Always include it. -->
+  <meta charset="UTF-8">
+
+  <!-- viewport: makes the page size itself correctly on phones. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- This shows in the browser tab. Change it to your name. -->
+  <title>Your Name · Interactive Fiction</title>
+
+  <!--
+    Fonts. These three <link> lines load free Google Fonts so the page
+    doesn't look like plain default text. You don't need to host anything —
+    the visitor's browser fetches them. The three faces we're using:
+      Fraunces  -> headings (literary, a little characterful)
+      Newsreader-> body text (comfortable to actually read)
+      a monospace (Spline Sans Mono) -> small labels, a nod to old text games
+  -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Newsreader:ital,opsz@0,6..72;1,6..72&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <!--
+    EVERYTHING between <style> and </style> is CSS: the visual rules.
+    CSS targets HTML using "selectors". A rule looks like:
+
+        selector { property: value; }
+
+    e.g.  h1 { color: red; }  means "every <h1> heading is red".
+  -->
+  <style>
+    /*
+      :root is the top of the document. Defining variables here (the --names)
+      lets us reuse values everywhere. This will feel familiar coming from
+      Python — they're basically constants. Change a color ONCE here and it
+      updates across the whole page.
+    */
+    :root {
+      --bg:        #1b1622;  /* deep dusk purple — the "reading at night" mood */
+      --surface:   #241d2e;  /* slightly lighter panels sit on top of --bg     */
+      --ink:       #ece4d8;  /* warm off-white — the main text color           */
+      --muted:     #a99fb0;  /* dimmer text for secondary info                 */
+      --accent:    #e9b872;  /* lamplight amber — links and highlights         */
+      --line:      #392f47;  /* hairline borders between things                */
+      --maxwidth:  680px;    /* reading column never gets wider than this      */
+    }
+
+    /*
+      A "reset". By default browsers add their own spacing to everything;
+      this wipes the slate so our layout is predictable. The * means
+      "select every element". box-sizing makes width math intuitive.
+    */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    /* Respect people who turn off animations in their OS settings. */
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; }
+    }
+
+    /* Styles for the <body> cascade down to everything inside it. */
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Newsreader", Georgia, serif;
+      font-size: 1.15rem;
+      line-height: 1.6;          /* breathing room between lines of text */
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /*
+      A "wrapper" class. We'll put it on the big sections to keep content in a
+      centered, comfortable-to-read column instead of stretching edge to edge.
+      margin: 0 auto centers a fixed-width block horizontally.
+    */
+    .wrap {
+      max-width: var(--maxwidth);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ---- HEADER: who you are ---- */
+
+    .intro {
+      padding: 96px 0 64px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    /* An "eyebrow" — the small label above a heading. Monospace = old-IF nod. */
+    .eyebrow {
+      font-family: "Spline Sans Mono", monospace;
+      font-size: 0.78rem;
+      letter-spacing: 0.18em;     /* spread the letters out a touch */
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 18px;
+    }
+
+    /* h1 is the single most important heading on the page. There's only one. */
+    h1 {
+      font-family: "Fraunces", serif;
+      font-weight: 600;
+      font-size: clamp(2.4rem, 7vw, 3.6rem); /* scales between phone & desktop */
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+      margin-bottom: 20px;
+    }
+
+    .bio {
+      color: var(--muted);
+      max-width: 52ch;            /* ch = width of a character; caps line length */
+    }
+
+    /* ---- MAIN: the games, each one a "passage" ---- */
+
+    .games {
+      padding: 64px 0;
+    }
+
+    .section-label {
+      font-family: "Spline Sans Mono", monospace;
+      font-size: 0.78rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 40px;
+    }
+
+    /*
+      Each game is an <article>. We style the class .passage. The left border
+      + hover lift makes it feel like a doorway you can step through — echoing
+      a Twine choice link.
+    */
+    .passage {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--accent);
+      border-radius: 6px;
+      padding: 28px 30px;
+      margin-bottom: 22px;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+
+    /* :hover applies only while the mouse is over the element. */
+    .passage:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+    }
+
+    .passage h2 {
+      font-family: "Fraunces", serif;
+      font-weight: 600;
+      font-size: 1.5rem;
+      margin-bottom: 6px;
+    }
+
+    /* Small italic line for genre/length, in muted color. */
+    .meta {
+      font-style: italic;
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 14px;
+    }
+
+    .passage p.teaser {
+      color: var(--ink);
+      margin-bottom: 18px;
+    }
+
+    /*
+      The "Play" link is the payoff of each passage. <a> is an anchor (a link);
+      href is where it goes. The arrow is just a character we type in the HTML.
+    */
+    .play {
+      font-family: "Spline Sans Mono", monospace;
+      font-size: 0.9rem;
+      color: var(--accent);
+      text-decoration: none;       /* removes the default underline... */
+      border-bottom: 1px solid transparent;
+      padding-bottom: 2px;
+      transition: border-color 0.18s ease;
+    }
+    .play:hover {
+      border-bottom-color: var(--accent);  /* ...and reveals it on hover */
+    }
+
+    /* ---- FOOTER: how to find you ---- */
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 48px 0 80px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    footer a {
+      color: var(--ink);
+    }
+
+    /*
+      ACCESSIBILITY FLOOR: when someone tabs through with a keyboard, show a
+      clear outline on whatever is focused. Never delete this.
+    */
+    a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 2px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!--
+    <header> is a landmark for the top-of-page identity block. Inside it we
+    reuse the .wrap class to keep the text in the reading column.
+  -->
+  <header class="intro">
+    <div class="wrap">
+      <p class="eyebrow">Interactive Fiction · Twine</p>
+      <h1>Your Name</h1>
+      <p class="bio">
+        I write branching stories where the reader decides what happens next.
+        Replace this with a sentence or two about the kind of work you make —
+        the moods you chase, the themes you keep returning to.
+      </p>
+    </div>
+  </header>
+
+  <!-- <main> holds the primary content: your catalog of games. -->
+  <main class="games">
+    <div class="wrap">
+      <p class="section-label">Selected Stories</p>
+
+      <!--
+        ONE GAME = ONE <article class="passage">. To add a game, copy a whole
+        block from <article> to </article> and paste it below, then edit the
+        text. To remove one, delete a whole block. That's the entire workflow.
+      -->
+      <article class="passage">
+        <h2>The Lighthouse Keeper's Last Night</h2>
+        <p class="meta">Mystery · ~20 minutes · 4 endings</p>
+        <p class="teaser">
+          A storm, a failing lamp, and a logbook that disagrees with your
+          memory. Every choice narrows which version of the night was real.
+        </p>
+        <!-- Point href at your itch.io page, a hosted HTML file, anywhere. -->
+        <a class="play" href="#">&rarr; Play</a>
+      </article>
+
+      <article class="passage">
+        <h2>Vending Machine at the End of the World</h2>
+        <p class="meta">Comedy · ~10 minutes · short</p>
+        <p class="teaser">
+          You have three dollars and forty cents, one vending machine, and
+          roughly nine minutes before everything ends. Choose your snack wisely.
+        </p>
+        <a class="play" href="#">&rarr; Play</a>
+      </article>
+
+      <article class="passage">
+        <h2>Letters We Didn't Send</h2>
+        <p class="meta">Drama · ~30 minutes · branching</p>
+        <p class="teaser">
+          A correspondence between two people across fifteen years. You write
+          the replies that were never written. Some doors only open once.
+        </p>
+        <a class="play" href="#">&rarr; Play</a>
+      </article>
+
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>
+        Find me on
+        <a href="#">itch.io</a> &middot;
+        <a href="#">GitHub</a> &middot;
+        <a href="mailto:you@example.com">email</a>
+      </p>
+    </div>
+  </footer>
+
+</body>
+</html>
